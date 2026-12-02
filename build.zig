@@ -113,6 +113,34 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(exe);
 
+    // Same Executable, but no install step
+    // This is just for better checking
+    // and build on save by zls
+    const exe_check = b.addExecutable(.{
+        .name = "aoc",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/main.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "aoc2015", .module = mod_aoc2015 },
+                .{ .name = "aoc2016", .module = mod_aoc2016 },
+                .{ .name = "aoc2017", .module = mod_aoc2017 },
+                .{ .name = "aoc2018", .module = mod_aoc2018 },
+                .{ .name = "aoc2019", .module = mod_aoc2019 },
+                .{ .name = "aoc2020", .module = mod_aoc2020 },
+                .{ .name = "aoc2021", .module = mod_aoc2021 },
+                .{ .name = "aoc2022", .module = mod_aoc2022 },
+                .{ .name = "aoc2023", .module = mod_aoc2023 },
+                .{ .name = "aoc2024", .module = mod_aoc2024 },
+                .{ .name = "aoc2025", .module = mod_aoc2025 },
+                .{ .name = "aoc2026", .module = mod_aoc2026 },
+            },
+        }),
+    });
+    const check = b.step("check", "Check if aoc compiles");
+    check.dependOn(&exe_check.step);
+
     //////////////
     // Run Step //
     //////////////
