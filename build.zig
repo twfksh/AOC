@@ -125,6 +125,11 @@ pub fn build(b: *std.Build) void {
     //////////////////
     // Testing Step //
     //////////////////
+    //const mod_mytool_tests = b.addTest(.{
+    //    .root_module = mod_mytool,
+    //});
+    //const run_mod_mytool_tests = b.addRunArtifact(mod_mytool_tests);
+
     const mod_aoc2015_tests = b.addTest(.{
         .root_module = mod_aoc2015,
     });
@@ -191,6 +196,7 @@ pub fn build(b: *std.Build) void {
     const run_exe_tests = b.addRunArtifact(exe_tests);
 
     const test_step = b.step("test", "Run tests");
+    //test_step.dependOn(&run_mod_mytool_tests.step);
     test_step.dependOn(&run_mod_aoc2015_tests.step);
     test_step.dependOn(&run_mod_aoc2016_tests.step);
     test_step.dependOn(&run_mod_aoc2017_tests.step);
